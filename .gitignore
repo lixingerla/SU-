@@ -1,0 +1,15 @@
+# logs & runtime artifacts
+*.log
+solidworks-backup-*
+_fake/
+*.tmp
+
+# editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# build output (if packaging later)
+dist/
+out/
