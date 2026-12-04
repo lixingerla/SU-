@@ -1,6 +1,6 @@
 # SU NetSwitch — SketchUp / LayOut 网络开关
 
-<p align="center"><img src="assets/icon.png" width="128" alt="SU NetSwitch icon"></p>
+
 
 只控制 **SketchUp.exe / LayOut.exe** 的网络访问，不影响系统里其他软件。
 
