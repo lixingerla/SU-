@@ -1,0 +1,15 @@
+# 统一换行与文本属性，避免二进制文件被当成文本处理
+# （历史上曾因误把 .ico/.png 按文本重写而损坏）
+* text=auto
+
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.md  text eol=lf
+*.txt text eol=crlf
+LICENSE  text eol=lf
+.gitignore text eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.zip binary

@@ -1,15 +1,16 @@
-# logs & runtime artifacts
+# 运行时产物
 *.log
-solidworks-backup-*
+*.zip
 _fake/
-*.tmp
+_download/
+_verify/
 
-# editor
+# 编辑器
 .vscode/
 .idea/
 *.swp
 .DS_Store
 
-# build output (if packaging later)
+# 打包输出
 dist/
 out/

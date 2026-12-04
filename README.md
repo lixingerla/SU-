@@ -1,5 +1,6 @@
 # SU NetSwitch — SketchUp / LayOut 网络开关
 
+<p align="center"><img src="assets/icon.png" width="128" alt="SU NetSwitch icon"></p>
 
 只控制 **SketchUp.exe / LayOut.exe** 的网络访问，不影响系统里其他软件。
 
@@ -23,6 +24,18 @@ SketchUp 和 LayOut 会持续联网做自动更新、遥测、素材库、订阅
 > 因此「彻底断网」必然连累插件；想两者兼得请用「断网」模式（按域名拦，不按进程）。
 
 ---
+
+## 环境要求
+
+| 项目 | 要求 |
+|---|---|
+| 系统 | Windows 10 / 11（x64） |
+| PowerShell | 5.1（系统自带，无需额外安装） |
+| SketchUp | 2024 及以上（自动从注册表定位安装目录） |
+| 权限 | 安装与切换需要管理员（UAC） |
+| 网络 | 仅运行时需要；本工具自身不联网 |
+
+界面为中文。SketchUp / LayOut 可安装在任意盘符，探测不到时会提示手动输入根目录。
 
 ## 安装
 
@@ -94,9 +107,11 @@ SketchUp 和 LayOut 会持续联网做自动更新、遥测、素材库、订阅
 .
 ├─ 一键安装.bat
 ├─ 卸载.bat
+├─ build.ps1                   生成发布 zip（自动排除 .git）
 ├─ README.md
 ├─ LICENSE
 ├─ .gitignore
+├─ .gitattributes              锁定换行与二进制属性
 ├─ assets/
 │  ├─ icon.ico                 应用图标（16/24/32/48/64/128/256）
 │  └─ icon.png                 图标预览（README 用）
@@ -109,6 +124,34 @@ SketchUp 和 LayOut 会持续联网做自动更新、遥测、素材库、订阅
 ```
 
 ---
+
+## 维护
+
+重新打包发布：
+
+```powershell
+./build.ps1        # 生成 ../SU-NetSwitch.zip，自动排除 .git
+```
+
+让改动在本机生效（重新部署 + 重建规则与任务，幂等）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\src\SUNetSwitch-Setup.ps1
+```
+
+**编码约定**（踩过坑，改动时务必遵守）：
+
+| 文件 | 编码 | 换行 |
+|---|---|---|
+| `*.bat` | UTF-8 **无 BOM** | CRLF |
+| `*.ps1` | UTF-8 **带 BOM** | CRLF |
+| `*.md` / `LICENSE` / `.gitignore` | UTF-8 无 BOM | LF |
+
+> cmd.exe 遇到开头 BOM 会让第一行执行失败；Windows PowerShell 5.1 读中文脚本则需要 BOM。
+> `.gitattributes` 已把 `*.ico` / `*.png` 标为 `binary`，避免被当文本重写损坏。
+
+---
+
 
 ## 排错
 

@@ -147,12 +147,12 @@ foreach ($k in @('Allow', 'Official', 'BlockAll')) {
     }
 }
 
-# ---- 启动器（保留一个 VBS 备用） ----
-$vbs = @'
-Set sh = CreateObject("WScript.Shell")
-sh.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""C:\ProgramData\SUNetSwitch\SUNetSwitch-GUI.ps1""", 0, False
-'@
-Set-Content -LiteralPath (Join-Path $dest 'SUNetSwitch.vbs') -Value $vbs -Encoding ASCII -Force
+# ---- 清理旧版本遗留的 VBS 启动器（当前版本由快捷方式直接调用 powershell） ----
+$oldVbs = Join-Path $dest 'SUNetSwitch.vbs'
+if (Test-Path -LiteralPath $oldVbs) {
+    Remove-Item -LiteralPath $oldVbs -Force -ErrorAction SilentlyContinue
+    Write-Host "已移除旧版启动器: SUNetSwitch.vbs"
+}
 
 # ---- 桌面快捷方式（直接调 powershell，由脚本自提权） ----
 $desktop = [Environment]::GetFolderPath('Desktop')
